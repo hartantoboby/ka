@@ -27,11 +27,6 @@ export const useAuthStore = defineStore('auth', {
         this.token = response.id
         this.refreshToken = response.refreshtoken
 
-        // Persist token + user
-        localStorage.setItem('auth_token', this.token)
-        localStorage.setItem('auth_refresh_token', this.refreshToken)
-        localStorage.setItem('auth_name', this.name)
-
         return true
       } catch (error) {
         console.error('Login failed', error)
@@ -43,21 +38,7 @@ export const useAuthStore = defineStore('auth', {
       this.token = null
       this.refreshToken = null
       this.name = null
-      localStorage.removeItem('auth_token')
-      localStorage.removeItem('auth_refresh_token')
-      localStorage.removeItem('auth_name')
-    },
-
-    restore() {
-      const savedToken = localStorage.getItem('auth_token')
-      const savedRefreshToken = localStorage.getItem('auth_refresh_token')
-      const savedName = localStorage.getItem('auth_name')
-
-      if (savedToken && savedRefreshToken && savedName) {
-        this.token = savedToken
-        this.refreshToken = savedRefreshToken
-        this.name = savedName
-      }
     },
   },
+  persist: true
 })

@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import { Calendar, Search, Settings, LogOut, LayoutDashboardIcon, Settings2, FileInput, FileOutput, Reply } from "lucide-vue-next"
+import { 
+  Settings, LogOut, LayoutDashboardIcon, FileInput, FileOutput, Reply, FileStack, Archive, FileCog,
+  FileChartColumn
+} from "lucide-vue-next"
 import {
   Sidebar,
   SidebarContent,
@@ -24,7 +27,12 @@ const items = [
   {
     title: "Setting",
     url: "#",
-    icon: Settings2,
+    icon: Settings,
+  },
+  {
+    title: "Template Naskah",
+    url: "#",
+    icon: FileStack,
   },
   {
     title: "Naskah Masuk",
@@ -40,6 +48,21 @@ const items = [
     title: "Disposisi",
     url: "#",
     icon: Reply,
+  },
+  {
+    title: "Arsip",
+    url: "#",
+    icon: Archive,
+  },
+  {
+    title: "Audit Trail",
+    url: "#",
+    icon: FileCog,
+  },
+  {
+    title: "Laporan",
+    url: "#",
+    icon: FileChartColumn,
   },
   {
     title: "Logout",
