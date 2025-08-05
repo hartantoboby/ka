@@ -39,7 +39,7 @@ const handleLogin = async () => {
     <form class="lg:w-1/2 lg:px-36 p-8" @submit.prevent="handleLogin">
       <FormField v-slot="{ componentField }" name="username">
         <FormItem>
-          <FormLabel>Email</FormLabel>
+          <FormLabel>{{ $t('email') }}</FormLabel>
           <FormControl>
             <Input type="email" placeholder="you@example.com" v-bind="componentField" v-model="email" />
           </FormControl>
@@ -48,7 +48,7 @@ const handleLogin = async () => {
       </FormField>
       <FormField label="Password" name="password">
         <FormItem>
-          <FormLabel>Password</FormLabel>
+          <FormLabel>{{$t('password')}}</FormLabel>
           <FormControl>
             <div class="relative">
               <Input

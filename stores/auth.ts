@@ -2,11 +2,6 @@
 import { defineStore } from 'pinia'
 import { useApi } from '../lib/api'
 
-interface User {
-  email: string
-  // Add more fields if your Go API returns them
-}
-
 export const useAuthStore = defineStore('auth', {
   state: () => ({
     name: null as string | null,

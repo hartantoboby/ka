@@ -1,24 +1,24 @@
 <template>
   <div class="max-w-md mx-auto mt-20 p-6 border rounded-2xl shadow w-full">
-    <h1 class="text-2xl font-semibold mb-4 text-center">Change Password</h1>
+    <h1 class="text-2xl font-semibold mb-4 text-center">{{ $t('change_password') }}</h1>
 
     <form @submit="onSubmit" class="space-y-4">
-      <FormField name="oldPassword" label="Current Password" v-slot="{ field, errors }">
-        <Input type="password" v-bind="field" placeholder="Enter current password" />
+      <FormField name="oldPassword" :label="$t('current_password')" v-slot="{ field, errors }">
+        <Input type="password" v-bind="field" :placeholder="$t('current_password')" />
         <FormMessage v-if="errors.length">{{ errors[0] }}</FormMessage>
       </FormField>
 
-      <FormField name="newPassword" label="New Password" v-slot="{ field, errors }">
-        <Input type="password" v-bind="field" placeholder="Enter new password" />
+      <FormField name="newPassword" :label="$t('new_password')" v-slot="{ field, errors }">
+        <Input type="password" v-bind="field" :placeholder="$t('new_password')" />
         <FormMessage v-if="errors.length">{{ errors[0] }}</FormMessage>
       </FormField>
 
-      <FormField name="confirmPassword" label="Confirm New Password" v-slot="{ field, errors }">
-        <Input type="password" v-bind="field" placeholder="Confirm new password" />
+      <FormField name="confirmPassword" :label="$t('confirm_new_password')" v-slot="{ field, errors }">
+        <Input type="password" v-bind="field" :placeholder="$t('confirm_new_password')" />
         <FormMessage v-if="errors.length">{{ errors[0] }}</FormMessage>
       </FormField>
 
-      <Button type="submit" class="w-full mt-4">Change Password</Button>
+      <Button type="submit" class="w-full mt-4">{{ $t('change_password') }}</Button>
     </form>
   </div>
 </template>

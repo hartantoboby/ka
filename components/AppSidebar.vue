@@ -15,70 +15,36 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { useAuthStore } from '~/stores/auth'
+import { useLangStore } from '~/stores/lang'
+import LanguageSwitcher from "./LanguageSwitcher.vue"
+import { useI18n } from 'vue-i18n'
+
 const auth = useAuthStore()
+const langStore = useLangStore()
 const router = useRouter()
+const { t } = useI18n()
+const { locale } = useI18n()
 
-// Menu items.
-const items = [
-  {
-    title: "Change Password",
-    url: "change-password",
-    icon: Key,
-  },
-  {
-    title: "Dashboard",
-    url: "#",
-    icon: LayoutDashboardIcon,
-  },
-  {
-    title: "Setting",
-    url: "#",
-    icon: Settings,
-  },
-  {
-    title: "Template Naskah",
-    url: "#",
-    icon: FileStack,
-  },
-  {
-    title: "Naskah Masuk",
-    url: "#",
-    icon: FileInput,
-  },
-  {
-    title: "Naskah Keluar",
-    url: "#",
-    icon: FileOutput,
-  },
-  {
-    title: "Disposisi",
-    url: "#",
-    icon: Reply,
-  },
-  {
-    title: "Arsip",
-    url: "#",
-    icon: Archive,
-  },
-  {
-    title: "Audit Trail",
-    url: "#",
-    icon: FileCog,
-  },
-  {
-    title: "Laporan",
-    url: "#",
-    icon: FileChartColumn,
-  },
-  {
-    title: "Logout",
-    url: "logout",
-    icon: LogOut,
-  },
-];
+// ✅ Make menu items reactive to language changes
+const items = computed(() => [
+  { title: t('change_password'), url: "change-password", icon: Key },
+  { title: t('dashboard'), url: "dashboard", icon: LayoutDashboardIcon },
+  { title: t('setting'), url: "#", icon: Settings },
+  { title: t('script_template'), url: "#", icon: FileStack },
+  { title: t('incoming_script'), url: "#", icon: FileInput },
+  { title: t('outgoing_script'), url: "#", icon: FileOutput },
+  { title: t('disposition'), url: "#", icon: Reply },
+  { title: t('archive'), url: "#", icon: Archive },
+  { title: t('audit_trail'), url: "#", icon: FileCog },
+  { title: t('report'), url: "#", icon: FileChartColumn },
+  { title: t('logout'), url: "logout", icon: LogOut },
+])
 
-const handleClick = (item: typeof items[number], event: Event) => {
-  
+const handleClick = (item: typeof items.value[number]) => {
+  if (item.url && item.url !== '#') {
+    var prefix = locale.value == 'en' ? '' : `/${locale.value}`
+    router.push(`${prefix}/${item.url}`) // optional: locale prefix
+  }
 }
 </script>
 
@@ -92,16 +58,20 @@ const handleClick = (item: typeof items[number], event: Event) => {
         <SidebarGroupLabel class="py-8">
           <div class="font-bold text-lg">Hi, {{ auth.name }}</div>
         </SidebarGroupLabel>
+
+        <!-- 🌐 Language Switcher -->
+        <SidebarGroupLabel class="pb-4 px-4">
+          <LanguageSwitcher />
+        </SidebarGroupLabel>
+
         <SidebarGroupContent>
           <SidebarMenu>
               <SidebarMenuItem v-for="item in items" :key="item.title">
                 <SidebarMenuButton asChild>
-                    <a 
-                        :href="item.url"
-                        @click="handleClick(item, $event)">
-                      <component :is="item.icon" />
-                      <span>{{item.title}}</span>
-                    </a>
+                  <SidebarMenuButton @click="handleClick(item)">
+                    <component :is="item.icon" />
+                    <span>{{ item.title }}</span>
+                  </SidebarMenuButton>
                 </SidebarMenuButton>
               </SidebarMenuItem>
           </SidebarMenu>
