@@ -9,7 +9,7 @@ export default defineNuxtConfig({
     '@nuxt/icon', 
     '@nuxt/image', 
     '@pinia/nuxt',
-    '@pinia-plugin-persistedstate/nuxt',
+    'pinia-plugin-persistedstate/nuxt',
     '@nuxtjs/i18n',
   ],
   css: ['~/assets/css/tailwind.css'],
