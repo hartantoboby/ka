@@ -1,8 +1,6 @@
 <template>
   <div class="p-4">
-    <h1 class="text-xl font-bold">Dashboard</h1>
-    <p>Welcome, {{ auth.user?.email }}</p>
-    <Button @click="auth.logout(); navigateTo('/login')">Logout</Button>
+    This is dashboard
   </div>
 </template>
 

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { 
   Settings, LogOut, LayoutDashboardIcon, FileInput, FileOutput, Reply, FileStack, Archive, FileCog,
-  FileChartColumn
+  FileChartColumn,
+  Key
 } from "lucide-vue-next"
 import {
   Sidebar,
@@ -19,6 +20,11 @@ const router = useRouter()
 
 // Menu items.
 const items = [
+  {
+    title: "Change Password",
+    url: "change-password",
+    icon: Key,
+  },
   {
     title: "Dashboard",
     url: "#",
@@ -66,17 +72,13 @@ const items = [
   },
   {
     title: "Logout",
-    url: "#",
+    url: "logout",
     icon: LogOut,
   },
 ];
 
 const handleClick = (item: typeof items[number], event: Event) => {
-  if (item.title === "Logout") {
-    event.preventDefault()
-    auth.logout()
-    router.push(item.url)
-  }
+  
 }
 </script>
 

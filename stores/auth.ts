@@ -21,6 +21,7 @@ export const useAuthStore = defineStore('auth', {
         const response = await api<{ id: string; refreshtoken: string; name: string; }>(`/login`, {
           method: 'POST',
           body: { email, password },
+          auth: false,
         })
 
         this.name = response.name
@@ -35,6 +36,7 @@ export const useAuthStore = defineStore('auth', {
     },
 
     logout() {
+      console.log("auth logout")
       this.token = null
       this.refreshToken = null
       this.name = null
