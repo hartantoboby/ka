@@ -29,14 +29,14 @@ const { locale } = useI18n()
 const items = computed(() => [
   { title: t('change_password'), url: "change-password", icon: Key },
   { title: t('dashboard'), url: "dashboard", icon: LayoutDashboardIcon },
-  { title: t('setting'), url: "#", icon: Settings },
-  { title: t('script_template'), url: "#", icon: FileStack },
-  { title: t('incoming_script'), url: "#", icon: FileInput },
-  { title: t('outgoing_script'), url: "#", icon: FileOutput },
-  { title: t('disposition'), url: "#", icon: Reply },
-  { title: t('archive'), url: "#", icon: Archive },
-  { title: t('audit_trail'), url: "#", icon: FileCog },
-  { title: t('report'), url: "#", icon: FileChartColumn },
+  { title: t('setting'), url: "setting", icon: Settings },
+  { title: t('script_template'), url: "script-template", icon: FileStack },
+  { title: t('incoming_script'), url: "incoming-script", icon: FileInput },
+  { title: t('outgoing_script'), url: "outgoing-script", icon: FileOutput },
+  { title: t('disposition'), url: "disposition", icon: Reply },
+  { title: t('archive'), url: "archive", icon: Archive },
+  { title: t('audit_trail'), url: "audit-trail", icon: FileCog },
+  { title: t('report'), url: "report", icon: FileChartColumn },
   { title: t('logout'), url: "logout", icon: LogOut },
 ])
 

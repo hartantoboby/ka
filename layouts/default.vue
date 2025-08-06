@@ -10,7 +10,7 @@ const auth = useAuthStore()
 <template>
   <SidebarProvider>
     <AppSidebar />
-    <main class="w-full">
+    <main class="w-full p-8">
       <SidebarTrigger />
       <slot />
     </main>

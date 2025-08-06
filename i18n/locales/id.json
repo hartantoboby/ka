@@ -20,5 +20,22 @@
     "confirm_new_password": "Ulangi kata sandi baru",
     "archive": "Arsip",
     "audit_trail": "Audit Trail",
-    "report": "Laporan"
+    "report": "Laporan",
+    "name": "Nama",
+    "number_format": "Format nomor surat",
+    "unique_by_unit": "Unik setiap satuan kerja",
+    "reset_count": "Waktu reset nomor",
+    "url": "URL",
+    "no_reset": "Tidak Reset",
+    "month": "Bulan",
+    "year": "Tahun",
+    "file_template": "File Template",
+    "edit": "Ubah",
+    "add": "Tambah",
+    "delete": "Hapus",
+    "yes": "Ya",
+    "no": "Tidak",
+    "update": "Perbarui",
+    "add_new": "Tambah Baru",
+    "delete_selected": "Hapus Data Terpilih"
 }

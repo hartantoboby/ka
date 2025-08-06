@@ -20,5 +20,22 @@
     "confirm_new_password": "Confirm New Password",
     "archive": "Archive",
     "audit_trail": "Audit Trail",
-    "report": "Report"
+    "report": "Report",
+    "name": "Name",
+    "number_format": "Number Format",
+    "unique_by_unit": "Unique by each unit",
+    "reset_count": "Reset Count",
+    "url": "URL",
+    "no_reset": "No Reset",
+    "month": "Month",
+    "year": "Year",
+    "file_template": "File Template",
+    "edit": "Edit",
+    "add": "Add",
+    "delete": "Delete",
+    "yes": "Yes",
+    "no": "No",
+    "update": "Update",
+    "add_new": "Add New",
+    "delete_selected": "Delete Selected"
 }
