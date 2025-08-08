@@ -100,7 +100,7 @@ export const useScriptTemplateColumns = ({
               class: 'hover:underline',
               onClick: () => router.push(`/script-template/${template.id}/edit`),
             },
-            () => 'Edit'
+            () => t('edit')
           ),
         ])
       },

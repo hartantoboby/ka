@@ -49,5 +49,7 @@
     "last_page": "last page",
     "previous_page": "previous page",
     "first_page": "first page",
-    "columns": "Columns"
+    "columns": "Columns",
+    "cancel": "Cancel",
+    "loading": "Loading"
 }

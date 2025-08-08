@@ -3,7 +3,7 @@ import { ref, watch, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useApi } from '@/lib/api'
 import { useScriptTemplates } from '@/composables/useScriptTemplates'
-import { Button } from '#components'
+import { Button } from "@/components/ui/button"
 import { FormField, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { Label } from '#components'
@@ -85,13 +85,13 @@ const uniqueByUnitString = computed({
 
         <FormField name="name" label="Name" required>
             <Label>{{ $t('name') }}</Label>
-            <Input type="text" v-bind="{ value: form.name, placeholder: $t('name') }" />
+            <Input type="text" v-model="form.name" :placeholder="$t('name')" />
             <FormMessage v-if="!form.name">Name is required</FormMessage>
         </FormField>
 
         <FormField name="numberFormat" label="Number Format">
             <Label>{{ $t('number_format') }}</Label>
-            <Input type="text" v-bind="{ value: form.numberFormat, placeholder: $t('number_format') }" />
+            <Input type="text" v-model="form.numberFormat" :placeholder="$t('number_format')" />
         </FormField>
 
         <FormField name="resetCount" label="Reset Count">
@@ -110,7 +110,7 @@ const uniqueByUnitString = computed({
 
         <FormField name="url" label="URL">
             <Label>{{ $t('file_template') }}</Label>
-            <Input type="file" v-bind="{ value: form.url, placeholder: $t('file_template') }" />
+            <Input type="file" v-model="form.url" :placeholder="$t('file_template')" />
         </FormField>
 
         <FormField name="uniqueByUnit">
@@ -127,10 +127,15 @@ const uniqueByUnitString = computed({
             </RadioGroup>
         </FormField>
 
-
-        <Button type="submit" class="btn btn-primary" :disabled="loading">
+        <div class="flex space-x-2">
+          <Button type="submit" class="btn btn-primary" :disabled="loading">
             {{ loading ? 'Saving...' : (mode === 'create' ? $t('add_new') : $t('update')) }}
-        </Button>
+          </Button>
+
+          <Button variant="destructive" @click="router.back()">
+            {{$t('cancel')}}
+          </Button>
+        </div>
     </form>
   </div>
 </template>

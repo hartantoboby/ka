@@ -49,5 +49,7 @@
     "last_page": "halaman terakhir",
     "previous_page": "halaman sebelumnya",
     "first_page": "halaman pertama",
-    "columns": "Kolom"
+    "columns": "Kolom",
+    "cancel": "Batal",
+    "loading": "memuat"
 }

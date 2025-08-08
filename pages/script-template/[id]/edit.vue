@@ -10,6 +10,6 @@ const id = route.params.id as string
 <template>
   <div class="max-w-xl mx-auto mt-8">
     <h1 class="text-xl font-bold mb-4">{{ $t('edit') + ' ' + $t('script_template') }}</h1>
-    <ScriptTemplateForm :id="id" mode="edit" @success="router.push('/script-templates')" />
+    <ScriptTemplateForm :id="id" mode="edit" @success="router.push('/script-template')" />
   </div>
 </template>
