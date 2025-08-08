@@ -18,7 +18,13 @@ export function useScriptTemplates() {
 
   const api = useApi()
 
-  const fetchTemplates = async (params?: { page?: number; limit?: number }) => {
+  const fetchTemplates = async (params?: {
+    page?: number
+    limit?: number
+    filters?: Record<string, string>
+    sortBy?: string
+    sortDir?: 'asc' | 'desc'
+  }) => {
     loading.value = true
     error.value = null
 
@@ -32,6 +38,9 @@ export function useScriptTemplates() {
         query: {
           page: params?.page ?? page.value,
           limit: params?.limit ?? limit.value,
+          ...params?.filters,
+          sortBy: params?.sortBy,
+          sortDir: params?.sortDir,
         },
       })
 
@@ -50,7 +59,7 @@ export function useScriptTemplates() {
       const res = await api<ScriptTemplate[] | ScriptTemplate>(`/script-templates/${id}`, {
         method: 'GET'
       })
-      return Array.isArray(res) ? res[0] : res
+      return Array.isArray(res) ? res[0] ?? null : res
     } catch (err) {
       throw new Error('Failed to fetch template by ID')
     }

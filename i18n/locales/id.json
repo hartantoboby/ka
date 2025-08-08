@@ -37,5 +37,17 @@
     "no": "Tidak",
     "update": "Perbarui",
     "add_new": "Tambah Baru",
-    "delete_selected": "Hapus Data Terpilih"
+    "delete_selected": "Hapus Data Terpilih",
+    "search": "Cari",
+    "of": "dari",
+    "rows_selected": "baris terpilih",
+    "rows_per_page": "Baris per halaman",
+    "page": "Halaman",
+    "go_to_page": "Buka halaman",
+    "go_to": "Buka",
+    "next_page": "halaman berikutnya",
+    "last_page": "halaman terakhir",
+    "previous_page": "halaman sebelumnya",
+    "first_page": "halaman pertama",
+    "columns": "Kolom"
 }

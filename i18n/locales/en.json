@@ -37,5 +37,17 @@
     "no": "No",
     "update": "Update",
     "add_new": "Add New",
-    "delete_selected": "Delete Selected"
+    "delete_selected": "Delete Selected",
+    "search": "Search",
+    "of": "of",
+    "rows_selected": "row(s) selected",
+    "rows_per_page": "Rows per page",
+    "page": "Page",
+    "go_to_page": "Go to",
+    "go_to": "Go to",
+    "next_page": "next page",
+    "last_page": "last page",
+    "previous_page": "previous page",
+    "first_page": "first page",
+    "columns": "Columns"
 }

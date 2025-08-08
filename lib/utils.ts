@@ -12,3 +12,12 @@ export function valueUpdater<T extends Updater<any>>(updaterOrValue: T, ref: Ref
     ? updaterOrValue(ref.value)
     : updaterOrValue
 }
+
+/**
+ * Converts camelCase or PascalCase to snake_case
+ * @param str The input string
+ * @returns snake_case version of the string
+ */
+export function toSnakeCase(str: string): string {
+  return str.replace(/([A-Z])/g, '_$1').toLowerCase()
+}

@@ -6,6 +6,7 @@ import DataTable from '@/components/table/DataTable.vue'
 // import { columns } from '@/components/fieldConfigs/scriptTemplate'
 import { useScriptTemplateColumns } from '@/components/fieldConfigs/scriptTemplate'
 import { Button } from '#components'
+import type { SortingState } from '@tanstack/vue-table'
 
 const handleSelection = (ids: number[]) => {
     selectedIds.value = ids
@@ -13,15 +14,18 @@ const handleSelection = (ids: number[]) => {
 }
 const columns = useScriptTemplateColumns({ onSelect: handleSelection })
 const router = useRouter()
+const limit = ref(10)
+const sorting = ref<SortingState>([])
+const filters = ref<Record<string, string>>({})
+const dataTableRef = ref()
 
 const {
   data: templates,
-  total,
-  page,
-  limit,
   fetchTemplates,
   loading,
-  deleteTemplates
+  deleteTemplates,
+  total,
+  page
 } = useScriptTemplates()
 
 const selectedIds = ref<number[]>([])
@@ -40,6 +44,9 @@ const handleDeleteSelected = async () => {
     await deleteTemplates(selectedIds.value)
     selectedIds.value = []
     await fetchTemplates()
+
+    // ✅ Reset checkbox selection
+    dataTableRef.value?.clearSelection()
   } catch (err: any) {
     alert(err.message || 'Failed to delete')
   }
@@ -47,6 +54,32 @@ const handleDeleteSelected = async () => {
 
 onMounted(() => {
   fetchTemplates()
+})
+
+// Handler passed to DataTable
+const fetchFilteredTemplates = async (
+  newFilters = filters.value,
+  newPage = page.value,
+  newLimit = limit.value,
+  newSorting = sorting.value,
+) => {
+  filters.value = newFilters
+  page.value = newPage
+  limit.value = newLimit
+  sorting.value = newSorting
+
+  const sort = sorting.value[0]
+  await fetchTemplates({
+    filters: filters.value,
+    page: page.value,
+    limit: limit.value,
+    sortBy: sort?.id,
+    sortDir: sort?.desc ? 'desc' : 'asc',
+  })
+}
+
+watch([page, limit, sorting], ([newPage, newLimit, newSorting]) => {
+  fetchFilteredTemplates(filters.value, newPage, newLimit, newSorting)
 })
 </script>
 
@@ -68,7 +101,20 @@ onMounted(() => {
     </div>
 
     <!-- Data Table -->
-    <DataTable :columns="columns" :data="templates" />
+    <DataTable
+      ref="dataTableRef"
+      :columns="columns"
+      :data="templates"
+      :total="total" 
+      :fetchData="fetchFilteredTemplates"
+      :sorting="sorting"
+      :page="page"
+      :limit="limit"
+      @update:sorting="val => { sorting = val; fetchFilteredTemplates() }"
+      @update:page="val => page = val"
+      @update:limit="val => limit = val"
+    />
+
     <div v-if="loading" class="mt-4 text-gray-500">Loading...</div>
   </div>
 </template>
