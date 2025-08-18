@@ -92,6 +92,22 @@ export function useScriptTemplates() {
     }
   }
 
+  const uploadFile = async (file: File): Promise<string> => {
+    const formData = new FormData()
+    formData.append('file', file)
+
+    const res = await api<{ filename: string }>('/upload', {
+      method: 'POST',
+      body: formData,
+      // ❌ remove this:
+      // headers: { 'Content-Type': 'multipart/form-data' }
+      // ✅ let the browser set Content-Type automatically
+    })
+
+    return 'preview/' + res.filename
+  }
+
+
   return {
     data,
     total,
@@ -104,5 +120,6 @@ export function useScriptTemplates() {
     createTemplate,
     updateTemplate,
     deleteTemplates,
+    uploadFile
   }
 }

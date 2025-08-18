@@ -10,10 +10,13 @@ import { Label } from '#components'
 import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from '#components'
 import { RadioGroup, RadioGroupItem } from '#components'
 
+const { config } = useRuntimeConfig()
+
 const {
   getTemplateById,
   createTemplate,
-  updateTemplate
+  updateTemplate,
+  uploadFile,
 } = useScriptTemplates()
 
 const props = defineProps<{
@@ -27,8 +30,6 @@ const emit = defineEmits<{
 }>()
 
 const router = useRouter()
-const api = useApi()
-
 const loading = ref(false)
 const error = ref('')
 const form = ref({
@@ -36,15 +37,23 @@ const form = ref({
   numberFormat: '',
   uniqueByUnit: false,
   resetCount: 'no_reset',
-  url: '',
+  url: null as File | string | null,
 })
+// file preview
+const previewUrl = ref<string | null>(null);
+const isImage = ref(false);
+const baseUrl = useRuntimeConfig().public.apiBase
 
 onMounted(async () => {
     if (props.mode === 'edit' && props.id) {
         try {
         loading.value = true
         const template = await getTemplateById(props.id)
+        
         if (template) Object.assign(form.value, template)
+        previewUrl.value = baseUrl + '/' + form.value.url as string | null;
+
+        console.log("form.value after fetch:", form.value);
         } catch (err: any) {
         error.value = err.message
         } finally {
@@ -54,12 +63,28 @@ onMounted(async () => {
 })
 
 const handleSubmit = async () => {
+  loading.value = true
   try {
-    loading.value = true
+    let fileUrl: string | null = null
+    if (form.value.url instanceof File) {
+      fileUrl = await uploadFile(form.value.url)
+    } else if (typeof form.value.url === 'string') {
+      fileUrl = form.value.url // keep old URL when editing
+    }
+
+    console.log("fileUrl:", fileUrl);
+
+    const payload = {
+      ...form.value,
+      url: fileUrl, // override with uploaded URL or keep string
+    }
+
+    console.log("Payload:", payload);
+
     if (props.mode === 'create') {
-      await createTemplate(form.value)
+      await createTemplate(payload)
     } else if (props.mode === 'edit' && props.id) {
-      await updateTemplate(props.id, form.value)
+      await updateTemplate(props.id, payload)
     }
     emit('success')
   } catch (err: any) {
@@ -75,6 +100,26 @@ const uniqueByUnitString = computed({
     form.value.uniqueByUnit = val === 'true'
   }
 })
+
+function onFileChange(e: Event) {
+  const target = e.target as HTMLInputElement;
+  const file = target.files?.[0];
+  if (!file) return;
+
+  // store in form
+  form.value.url = file;
+
+  console.log("Selected file:", file);
+  console.log("form.value.url:", form.value.url);
+
+  // preview
+  const reader = new FileReader();
+  reader.onload = () => {
+    previewUrl.value = reader.result as string;
+    isImage.value = file.type.startsWith("image/");
+  };
+  reader.readAsDataURL(file);
+}
 
 </script>
 
@@ -108,9 +153,16 @@ const uniqueByUnitString = computed({
             </Select>
         </FormField>
 
-        <FormField name="url" label="URL">
-            <Label>{{ $t('file_template') }}</Label>
-            <Input type="file" v-model="form.url" :placeholder="$t('file_template')" />
+        <FormField name="file" label="URL">
+          <Label>{{ $t('file_template') }}</Label>
+          <Input 
+            type="file"
+            name="file"
+            @change="onFileChange"
+          />
+          <div v-if="previewUrl" class="mt-2">
+            <img :src="previewUrl" alt="Preview" class="max-h-40 rounded border" />
+          </div>
         </FormField>
 
         <FormField name="uniqueByUnit">
