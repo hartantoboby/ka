@@ -9,7 +9,6 @@ import { useI18n } from 'vue-i18n'
 // import DropdownAction from '@/components/table/DataTableDropdown.vue'
 
 // Turn columns into a function so we can use router
-const baseUrl = useRuntimeConfig().public.apiBase
 export const useIncomingScriptColumns = ({
   onSelect,
 }: {

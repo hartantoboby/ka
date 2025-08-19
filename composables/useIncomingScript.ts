@@ -27,15 +27,13 @@ const pageInfo = 'incoming-scripts'
 const apiEndpoint = `/${pageInfo}`
 
 export function useComposable() {
-  const { $api } = useNuxtApp()
+  const api = useApi()
   const data = ref<DataInterface[]>([])
   const total = ref(0)
   const page = ref(1)
   const limit = ref(10)
   const loading = ref(false)
   const error = ref<string | null>(null)
-
-  const api = useApi()
 
   const fetchData = async (params?: {
     page?: number
