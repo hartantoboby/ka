@@ -46,19 +46,27 @@ const baseUrl = useRuntimeConfig().public.apiBase
 
 onMounted(async () => {
     if (props.mode === 'edit' && props.id) {
-        try {
+      try {
         loading.value = true
         const template = await getTemplateById(props.id)
         
         if (template) Object.assign(form.value, template)
-        previewUrl.value = baseUrl + '/' + form.value.url as string | null;
+        // previewUrl.value = baseUrl + '/' + form.value.url as string | null;
+
+        if (form.value.url) {
+          previewUrl.value = baseUrl + '/' + form.value.url
+
+          // detect if it's an image by extension
+          const lowerUrl = (form.value.url as string).toLowerCase()
+          isImage.value = /\.(jpg|jpeg|png|gif|webp|svg)$/.test(lowerUrl)
+        }
 
         console.log("form.value after fetch:", form.value);
-        } catch (err: any) {
+      } catch (err: any) {
         error.value = err.message
-        } finally {
+      } finally {
         loading.value = false
-        }
+      }
     }
 })
 
@@ -76,7 +84,7 @@ const handleSubmit = async () => {
 
     const payload = {
       ...form.value,
-      url: fileUrl, // override with uploaded URL or keep string
+      url: fileUrl || "", // override with uploaded URL or keep string
     }
 
     console.log("Payload:", payload);
@@ -109,9 +117,6 @@ function onFileChange(e: Event) {
   // store in form
   form.value.url = file;
 
-  console.log("Selected file:", file);
-  console.log("form.value.url:", form.value.url);
-
   // preview
   const reader = new FileReader();
   reader.onload = () => {
@@ -140,7 +145,7 @@ function onFileChange(e: Event) {
         </FormField>
 
         <FormField name="resetCount" label="Reset Count">
-            <Label>{{ $t('reset_count') }}</Label>
+            <Label>{{ $t('resetCount') }}</Label>
             <Select v-model="form.resetCount">
                 <SelectTrigger class="w-[140px]">
                 <SelectValue />
@@ -161,7 +166,10 @@ function onFileChange(e: Event) {
             @change="onFileChange"
           />
           <div v-if="previewUrl" class="mt-2">
-            <img :src="previewUrl" alt="Preview" class="max-h-40 rounded border" />
+            <img v-if="isImage" :src="previewUrl" alt="Preview" class="max-h-40 rounded border" />
+            <a v-else :href="previewUrl" target="_blank" class="text-white bg-black p-2 rounded">
+              {{ $t('download') }}
+            </a>
           </div>
         </FormField>
 

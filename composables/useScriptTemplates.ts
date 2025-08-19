@@ -1,10 +1,14 @@
 import { ref } from 'vue'
-import { useApi } from '@/lib/api'
+import { useApi } from '@/composables/useApi'
 
 export interface ScriptTemplate {
   id: number
   name: string
   description: string
+  url: string
+  numberFormat: string
+  resetCount: string
+  uniqueByUnit: boolean
   // Add more fields as needed
 }
 

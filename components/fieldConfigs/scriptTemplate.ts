@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n'
 // import DropdownAction from '@/components/table/DataTableDropdown.vue'
 
 // Turn columns into a function so we can use router
+const baseUrl = useRuntimeConfig().public.apiBase
 export const useScriptTemplateColumns = ({
   onSelect,
 }: {
@@ -50,6 +51,7 @@ export const useScriptTemplateColumns = ({
       enableHiding: false,
     },
     {
+      id: 'name',
       accessorKey: 'name',
       header: ({ column }) =>
         h(
@@ -71,18 +73,104 @@ export const useScriptTemplateColumns = ({
       meta: {
         type: 'string',
         enableSearch: true,
+        form: {
+          inputType: 'text',
+          required: true,
+          label: 'Name',
+        }
       },
       enableSorting: true
     },
     {
+      id: 'numberFormat',
       accessorKey: 'numberFormat',
-      header: t('number_format'),
+      header: t('numberFormat'),
       cell: ({ row }: { row: Row<ScriptTemplate> }) =>
         h('div', { class: 'truncate w-[300px]' }, row.getValue('numberFormat')),
       meta: {
         type: 'string',
         enableSearch: true,
         lang: 'number_format',
+        form: {
+          inputType: 'text',
+          required: true,
+        }
+      },
+    },
+    {
+      id: 'resetCount',
+      accessorKey: 'resetCount',
+      header: t('resetCount'),
+      meta: {
+        type: 'string',
+        enableSearch: false,
+        visible: false, // Hide by default, can be toggled in UI
+        form: {
+          inputType: 'select',
+          options: [
+            { value: 'no_reset', label: t('no_reset') },
+            { value: 'year', label: t('year') },
+            { value: 'month', label: t('month') },
+          ],
+          required: true,
+        }
+      },
+    },
+    {
+      accessorKey: 'url',
+      header: t('file_template'),
+      cell: ({ row }) => {
+        const template = row.original
+        return h('div', { class: 'flex gap-2' }, [
+          // Optional dropdown
+          // h('div', { class: 'relative' }, h(DropdownAction, { template })),
+
+          h(
+            Button,
+            {
+              class: 'hover:underline',
+              onClick: () => {
+                // trigger download
+                const link = document.createElement('a')
+                link.href = baseUrl + '/' + template.url
+                console.log("Downloading template from:", template.url)
+                link.download = template.name || 'download' // optional: default filename
+                link.target = '_blank' // open in new tab if browser blocks direct download
+                document.body.appendChild(link)
+                link.click()
+                document.body.removeChild(link)
+              },
+            },
+            () => t('download')
+          ),
+        ])
+      },
+      meta: {
+        type: 'string',
+        enableSearch: false,
+        form: {
+          inputType: 'file',
+          required: true,
+        }
+      },
+    },
+    {
+      id: 'uniqueByUnit',
+      accessorKey: 'uniqueByUnit',
+      header: t('uniqueByUnit'),
+      meta: {
+        type: 'string',
+        enableSearch: false,
+        visible: false, // Hide by default, can be toggled in UI
+        lang: 'uniqueByUnit',
+        form: {
+          inputType: 'radio',
+          options: [
+            { value: 'true', label: t('yes') },
+            { value: 'false', label: t('no') },
+          ],
+          required: true,
+        }
       },
     },
     {

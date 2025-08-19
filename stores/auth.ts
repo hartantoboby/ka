@@ -1,6 +1,6 @@
 // stores/auth.ts
 import { defineStore } from 'pinia'
-import { useApi } from '../lib/api'
+import { useApi } from '@/composables/useApi'
 
 export const useAuthStore = defineStore('auth', {
   state: () => ({

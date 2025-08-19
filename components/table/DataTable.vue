@@ -64,10 +64,21 @@ const emit = defineEmits<{
   (e: 'update:limit', value: number): void
 }>()
 
+// columns visibility
+function getInitialVisibility<T>(columns: ColumnDef<T, any>[]) {
+  return columns.reduce((acc, col) => {
+    // only apply if meta.visible is explicitly set to false
+    if (col.meta && (col.meta as any).visible === false) {
+      acc[(col as any).accessorKey ?? col.id] = false
+    }
+    return acc
+  }, {} as Record<string, boolean>)
+}
+
 // States
 const sorting = ref<SortingState>(props.sorting ?? [])
 const columnFilters = ref<ColumnFiltersState>([])
-const columnVisibility = ref<VisibilityState>({})
+const columnVisibility = ref<VisibilityState>(getInitialVisibility(props.columns))
 const rowSelection = ref({})
 const expanded = ref<ExpandedState>({})
 const filters = ref<Record<string, string>>({})
@@ -153,12 +164,12 @@ const searchableColumns = computed(() =>
         class="max-w-sm"
       >
         <FormField
-          :name="$t(toSnakeCase((column as any).accessorKey ?? column.id))"
-          :label="$t(toSnakeCase((column as any).accessorKey ?? column.id))"
+          :name="$t(((column as any).accessorKey ?? column.id))"
+          :label="$t(((column as any).accessorKey ?? column.id))"
         >
-          <Label class="mb-4">{{ $t(toSnakeCase((column as any).accessorKey ?? column.id)) }}</Label>
+          <Label class="mb-4">{{ $t(((column as any).accessorKey ?? column.id)) }}</Label>
           <Input
-            :placeholder="`${$t('search')} ${$t(toSnakeCase((column as any).accessorKey ?? column.id))}...`"
+            :placeholder="`${$t('search')} ${$t(((column as any).accessorKey ?? column.id))}...`"
             v-model="filters[(column as any).accessorKey ?? column.id]"
             @input="triggerFetch"
           />
